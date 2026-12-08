@@ -1,15 +1,17 @@
+@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@700&display=swap");
+
 /* Feuille de style fournie : rien à modifier pour les user stories. */
 
 :root {
-  --marine: #12355b;
-  --orange: #e8772e;
-  --vert: #2f8f5b;
-  --rouge: #c0392b;
-  --gris: #5f6b7a;
-  --fond: #f6f8fb;
-  --bord: #e3e8ee;
-  font-family: system-ui, "Segoe UI", Roboto, sans-serif;
-  color: #1f2933;
+  --marine: #1a2332;
+  --orange: #d96b27;
+  --vert: #1e7e56;
+  --rouge: #c53030;
+  --gris: #5a6577;
+  --fond: #f8f9fa;
+  --bord: #e2e8f0;
+  font-family: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: #1a202c;
   background: var(--fond);
 }
 
@@ -28,9 +30,11 @@ body {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 10px 20px;
-  background: var(--marine);
-  color: white;
+  padding: 14px 24px;
+  background: #ffffff;
+  color: var(--marine);
+  border-bottom: 1px solid rgba(26, 35, 50, 0.08);
+  box-shadow: 0 1px 3px rgba(26, 35, 50, 0.06);
 }
 .entete h1 {
   margin: 0;
@@ -45,6 +49,7 @@ body {
   padding: 0.1rem 0.5rem;
   border-radius: 1rem;
   background: var(--orange);
+  color: white;
   text-align: center;
 }
 
@@ -64,6 +69,7 @@ body {
 }
 h2 {
   margin-top: 0;
+  margin-bottom: 1rem;
   color: var(--marine);
 }
 
@@ -77,11 +83,19 @@ h2 {
 .outils input,
 .outils select,
 .form-commande input {
-  padding: 0.55rem 0.75rem;
+  padding: 0.6rem 0.8rem;
   border: 1px solid var(--bord);
-  border-radius: 6px;
+  border-radius: 8px;
   font: inherit;
   background: white;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.outils input:focus,
+.outils select:focus,
+.form-commande input:focus {
+  outline: none;
+  border-color: var(--orange);
+  box-shadow: 0 0 0 3px rgba(217, 107, 39, 0.15);
 }
 .outils input {
   flex: 1;
@@ -97,16 +111,18 @@ h2 {
 .message {
   padding: 0.75rem 1rem;
   margin-bottom: 1rem;
-  border-radius: 6px;
+  border-radius: 8px;
   background: white;
   border-left: 4px solid var(--marine);
 }
 .etat--erreur,
 .message--erreur {
+  background: #fff5f5;
   border-left-color: var(--rouge);
   color: var(--rouge);
 }
 .message--succes {
+  background: #f0fdf4;
   border-left-color: var(--vert);
   color: var(--vert);
 }
@@ -117,16 +133,20 @@ h2 {
 
 /* ---------- Boutons ---------- */
 button {
-  padding: 0.5rem 0.9rem;
+  padding: 0.55rem 0.95rem;
   border: none;
-  border-radius: 6px;
+  border-radius: 8px;
   background: var(--orange);
   color: white;
   font: inherit;
   cursor: pointer;
+  transition: filter 0.15s ease, transform 0.1s ease;
 }
 button:hover {
   filter: brightness(1.08);
+}
+button:active:not(:disabled) {
+  transform: scale(0.98);
 }
 button:disabled {
   background: #b8c0ca;
@@ -149,11 +169,17 @@ button:disabled {
 .plat {
   display: flex;
   flex-direction: column;
-  gap: 0.4rem;
-  padding: 1rem;
-  border: 1px solid var(--bord);
-  border-radius: 10px;
+  gap: 0.45rem;
+  padding: 1.1rem;
+  border: 1px solid rgba(26, 35, 50, 0.08);
+  border-radius: 12px;
   background: white;
+  box-shadow: 0 1px 2px rgba(26, 35, 50, 0.04);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+.plat:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(26, 35, 50, 0.08);
 }
 .plat__nom {
   margin: 0;
@@ -187,10 +213,17 @@ button:disabled {
   align-self: start;
   position: sticky;
   top: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
   padding: 1.25rem;
-  border: 1px solid var(--bord);
-  border-radius: 10px;
+  border: 1px solid rgba(26, 35, 50, 0.08);
+  border-radius: 12px;
   background: white;
+  box-shadow: 0 2px 8px rgba(26, 35, 50, 0.05);
+}
+.panier h2 {
+  margin-bottom: 0;
 }
 .lignes-panier {
   padding: 0;
@@ -221,5 +254,13 @@ button:disabled {
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
-  margin-bottom: 1rem;
+  margin-bottom: 0;
+}
+#bouton-commander {
+  width: 100%;
+  padding: 0.9rem 1.25rem;
+  font-size: 1.05rem;
+  font-weight: 600;
+  border-radius: 8px;
+  cursor: pointer;
 }

@@ -5,6 +5,7 @@
 import "./style.css";
 
 // Décommentez les imports au fur et à mesure des user stories :
+import { API, obtenirJSON} from "./api/client.js"
 // import { API, obtenirJSON, envoyerJSON, ErreurHttp } from "./api/client.js";
 // import { listerCategories, filtrerParCategorie, trierPlats } from "./metier/carte.js";
 // import { creerPanier } from "./metier/panier.js";
@@ -87,3 +88,7 @@ import "./style.css";
 // ---------------------------------------------------------------------------
 // chargerCarte();
 // rafraichirPanier();
+
+
+//US-03 : VERIFICATION PROVISOIRE PROXY
+obtenirJSON(`${API}/plats`).then((plats) => console.log(plats))
