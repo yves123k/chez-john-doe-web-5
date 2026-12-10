@@ -12,13 +12,20 @@ export function formaterPrix(prix) {
 //   Renvoie le tableau des catégories, sans doublon : ["plat", "entree", "boisson", "dessert"].
 //   Utilisez un Set.
 //
-// export function listerCategories(plats) { … }
+export function listerCategories(plats) {
+  return [...new Set(plats.map((plat) => plat.categorie))];
+}
 
 // US-06 : filtrerParCategorie(plats, categorie)
 //   Renvoie tous les plats si categorie vaut "toutes", sinon seulement ceux de cette catégorie.
 //   Utilisez filter.
 //
-// export function filtrerParCategorie(plats, categorie) { … }
+export function filtrerParCategorie(plats, categorie) {
+  if (categorie === "toutes") {
+    return plats;
+  }
+  return plats.filter((plat) => plat.categorie === categorie);
+}
 
 // ---------------------------------------------------------------------------
 // US-07 : trierPlats(plats, critere)
@@ -26,4 +33,16 @@ export function formaterPrix(prix) {
 //   Renvoie un NOUVEAU tableau : copiez avant de trier ([...plats] ou toSorted).
 //   Pour les noms : a.nom.localeCompare(b.nom).
 //
-// export function trierPlats(plats, critere) { … }
+export function trierPlats(plats, critere) {
+  const copie = [...plats];
+  if (critere === "prix-croissant") {
+    return copie.sort((a, b) => a.prix - b.prix);
+  }
+  if (critere === "prix-decroissant") {
+    return copie.sort((a, b) => b.prix - a.prix);
+  }
+  if (critere === "nom") {
+    return copie.sort((a, b) => a.nom.localeCompare(b.nom));
+  }
+  return copie;
+}

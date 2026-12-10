@@ -1,4 +1,5 @@
 // L'affichage de la carte : ce fichier construit le HTML des plats.
+import { formaterPrix } from "../metier/carte.js";
 
 // Les éléments de la page (voir index.html). (Fournis.)
 export const liste = document.querySelector("#liste-plats");
@@ -28,7 +29,42 @@ export const selectTri = document.querySelector("#tri");
 //     quantite inconnue  → texte « Stock inconnu »   (pensez à ??)
 //     sinon              → texte « 12 disponibles »
 //
-// export function afficherPlats(plats, stocks = new Map()) { … }
+export function afficherPlats(plats) {
+  liste.innerHTML = "";
+  if (plats.length === 0) {
+    const li = document.createElement("li");
+    li.className = "etat";
+    li.textContent = "Aucun plat trouvé";
+    liste.append(li);
+    return;
+  }
+
+  for (const plat of plats) {
+    const { id, nom, categorie, prix } = plat;
+    const li = document.createElement("li");
+    li.className = "plat";
+
+    const titre = document.createElement("h3");
+    titre.className = "plat__nom";
+    titre.textContent = nom;
+
+    const spanCat = document.createElement("span");
+    spanCat.className = "plat__categorie";
+    spanCat.textContent = categorie;
+
+    const spanPrix = document.createElement("span");
+    spanPrix.className = "plat__prix";
+    spanPrix.textContent = formaterPrix(prix);
+
+    const bouton = document.createElement("button");
+    bouton.type = "button";
+    bouton.dataset.id = id;
+    bouton.textContent = "Ajouter";
+
+    li.append(titre, spanCat, spanPrix, bouton);
+    liste.append(li);
+  }
+}
 
 // ---------------------------------------------------------------------------
 // US-05 : afficherChargement() / afficherErreur(message, reessayer) / effacerEtat()
@@ -46,4 +82,11 @@ export const selectTri = document.querySelector("#tri");
 //   Ajoute une <option value="…"> par catégorie dans selectCategorie
 //   (l'option « Toutes les catégories » est déjà dans le HTML).
 //
-// export function remplirCategories(categories) { … }
+export function remplirCategories(categories) {
+  for (const categorie of categories) {
+    const option = document.createElement("option");
+    option.value = categorie;
+    option.textContent = categorie;
+    selectCategorie.append(option);
+  }
+}

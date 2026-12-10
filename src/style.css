@@ -1,15 +1,18 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Space+Grotesk:wght@700&display=swap");
+
 /* Feuille de style fournie : rien à modifier pour les user stories. */
 
 :root {
-  --marine: #12355b;
-  --orange: #e8772e;
-  --vert: #2f8f5b;
-  --rouge: #c0392b;
-  --gris: #5f6b7a;
-  --fond: #f6f8fb;
-  --bord: #e3e8ee;
-  font-family: system-ui, "Segoe UI", Roboto, sans-serif;
-  color: #1f2933;
+  --marine: #1a2332;
+  --orange: #d96b27;
+  --vert: #1e7e56;
+  --rouge: #c53030;
+  --gris: #5a6577;
+  --fond: #f8f9fa;
+  --bord: #e2e8f0;
+  font-family: "DM Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 18px;
+  color: #1a202c;
   background: var(--fond);
 }
 
@@ -21,6 +24,8 @@
 
 body {
   margin: 0;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
 }
 
 /* ---------- En-tête ---------- */
@@ -28,9 +33,11 @@ body {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 10px 20px;
-  background: var(--marine);
-  color: white;
+  padding: 14px 24px;
+  background: #ffffff;
+  color: var(--marine);
+  border-bottom: 1px solid rgba(26, 35, 50, 0.08);
+  box-shadow: 0 1px 3px rgba(26, 35, 50, 0.06);
 }
 .entete h1 {
   margin: 0;
@@ -38,6 +45,8 @@ body {
 }
 .entete__panier {
   margin: 0;
+  font-size: 0.95rem;
+  font-weight: 500;
 }
 .entete__panier strong {
   display: inline-block;
@@ -45,17 +54,20 @@ body {
   padding: 0.1rem 0.5rem;
   border-radius: 1rem;
   background: var(--orange);
+  color: white;
+  font-size: 0.85rem;
+  font-weight: 700;
   text-align: center;
 }
 
 /* ---------- Mise en page ---------- */
 .page {
   display: grid;
-  grid-template-columns: 1fr 340px;
+  grid-template-columns: 1fr 380px;
   gap: 2rem;
-  max-width: 1200px;
-  margin: 2rem auto;
-  padding: 0 2rem;
+  width: 100%;
+  margin: 2rem 0;
+  padding: 0 24px;
 }
 @media (max-width: 800px) {
   .page {
@@ -64,6 +76,11 @@ body {
 }
 h2 {
   margin-top: 0;
+  margin-bottom: 1rem;
+  font-size: 1.45rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
   color: var(--marine);
 }
 
@@ -77,15 +94,29 @@ h2 {
 .outils input,
 .outils select,
 .form-commande input {
-  padding: 0.55rem 0.75rem;
-  border: 1px solid var(--bord);
-  border-radius: 6px;
+  padding: 0.65rem 0.9rem;
+  border: 1px solid rgba(26, 35, 50, 0.12);
+  border-radius: 10px;
   font: inherit;
+  font-size: 0.95rem;
   background: white;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.outils input:focus,
+.outils select:focus,
+.form-commande input:focus {
+  outline: none;
+  border-color: var(--orange);
+  box-shadow: 0 0 0 3px rgba(217, 107, 39, 0.15);
 }
 .outils input {
-  flex: 1;
-  min-width: 200px;
+  flex: 1 1 100%;
+  width: 100%;
+  padding-left: 2.4rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%235a6577' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3Cpath d='m21 21-4.3-4.3'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: 0.8rem center;
+  background-size: 1rem 1rem;
 }
 
 /* ---------- États et messages ---------- */
@@ -97,16 +128,18 @@ h2 {
 .message {
   padding: 0.75rem 1rem;
   margin-bottom: 1rem;
-  border-radius: 6px;
+  border-radius: 8px;
   background: white;
   border-left: 4px solid var(--marine);
 }
 .etat--erreur,
 .message--erreur {
+  background: #fff5f5;
   border-left-color: var(--rouge);
   color: var(--rouge);
 }
 .message--succes {
+  background: #f0fdf4;
   border-left-color: var(--vert);
   color: var(--vert);
 }
@@ -117,16 +150,24 @@ h2 {
 
 /* ---------- Boutons ---------- */
 button {
-  padding: 0.5rem 0.9rem;
+  padding: 0.6rem 1.25rem;
   border: none;
-  border-radius: 6px;
+  border-radius: 9999px;
   background: var(--orange);
   color: white;
   font: inherit;
+  font-size: 0.92rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
   cursor: pointer;
+  transition: filter 0.15s ease, transform 0.1s ease, box-shadow 0.15s ease;
 }
-button:hover {
-  filter: brightness(1.08);
+button:hover:not(:disabled) {
+  filter: brightness(1.06);
+  box-shadow: 0 4px 12px rgba(217, 107, 39, 0.25);
+}
+button:active:not(:disabled) {
+  transform: scale(0.98);
 }
 button:disabled {
   background: #b8c0ca;
@@ -141,35 +182,49 @@ button:disabled {
 /* ---------- La carte ---------- */
 .liste-plats {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.25rem;
   padding: 0;
   list-style: none;
 }
 .plat {
   display: flex;
   flex-direction: column;
-  gap: 0.4rem;
-  padding: 1rem;
-  border: 1px solid var(--bord);
-  border-radius: 10px;
+  gap: 0.5rem;
+  padding: 1.25rem;
+  border: 1px solid rgba(26, 35, 50, 0.06);
+  border-radius: 16px;
   background: white;
+  box-shadow: 0 2px 10px rgba(26, 35, 50, 0.04);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+.plat:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(26, 35, 50, 0.08);
 }
 .plat__nom {
   margin: 0;
-  font-size: 1.1rem;
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
 }
 .plat__categorie {
   color: var(--gris);
-  font-size: 0.85rem;
-  text-transform: capitalize;
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
 }
 .plat__prix {
+  font-size: 1.05rem;
   font-weight: 700;
+  font-variant-numeric: tabular-nums;
   color: var(--marine);
 }
 .plat__stock {
-  font-size: 0.85rem;
+  font-size: 0.82rem;
+  font-weight: 500;
   color: var(--vert);
 }
 .plat--epuise {
@@ -187,10 +242,17 @@ button:disabled {
   align-self: start;
   position: sticky;
   top: 1rem;
-  padding: 1.25rem;
-  border: 1px solid var(--bord);
-  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 1.5rem;
+  border: 1px solid rgba(26, 35, 50, 0.06);
+  border-radius: 16px;
   background: white;
+  box-shadow: 0 4px 16px rgba(26, 35, 50, 0.05);
+}
+.panier h2 {
+  margin-bottom: 0;
 }
 .lignes-panier {
   padding: 0;
@@ -205,6 +267,7 @@ button:disabled {
   align-items: center;
   gap: 0.4rem;
   padding: 0.5rem 0;
+  font-size: 0.92rem;
   border-bottom: 1px solid var(--bord);
 }
 .ligne__nom {
@@ -215,11 +278,21 @@ button:disabled {
   text-align: center;
 }
 .panier__total {
-  font-size: 1.1rem;
+  font-size: 1.05rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
 }
 .form-commande {
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
-  margin-bottom: 1rem;
+  margin-bottom: 0;
+}
+#bouton-commander {
+  width: 100%;
+  padding: 0.9rem 1.5rem;
+  font-size: 1.05rem;
+  font-weight: 600;
+  border-radius: 9999px;
+  cursor: pointer;
 }
