@@ -60,3 +60,7 @@ une requête annulée apparaît avec ⛔.
 | `GET /api/lent?ms=6000` | Répond après 6 s (bonus B-2) |
 
 Les prix sont en **francs CFA**.
+
+## Répartition du travail
+
+![Répartition des user stories par membre de l'équipe](docs/repartition-user-stories.png)
