@@ -11,12 +11,14 @@ import { listerCategories, filtrerParCategorie, trierPlats } from "./metier/cart
 // import { creerPanier } from "./metier/panier.js";
 // import { sauvegarderPanier, chargerPanier } from "./metier/stockage.js";
 import * as uiCarte from "./ui/carte.js";
+import { brancherRecherche } from "./ui/recherche.js";
 // import * as uiPanier from "./ui/panier.js";
 
 // ---------------------------------------------------------------------------
 // L'état de l'application
 // ---------------------------------------------------------------------------
 let plats = []; // la carte complète, telle que reçue du serveur
+let idsTrouves = null; // US-09 : null = pas de recherche en cours
 // let stocks = new Map();      // id → quantité (US-08)
 // const panier = creerPanier(); // US-11 ; US-13 : creerPanier(chargerPanier())
 
@@ -37,7 +39,10 @@ chargerCarte();
 function rafraichirCarte() {
   const categorie = uiCarte.selectCategorie.value;
   const critere = uiCarte.selectTri.value;
-  const platsFiltres = filtrerParCategorie(plats, categorie);
+  let platsFiltres = filtrerParCategorie(plats, categorie);
+  if (idsTrouves !== null) {
+    platsFiltres = platsFiltres.filter((plat) => idsTrouves.has(plat.id));
+  }
   uiCarte.afficherPlats(trierPlats(platsFiltres, critere));
 }
 uiCarte.selectCategorie.addEventListener("change", rafraichirCarte);
@@ -54,8 +59,10 @@ uiCarte.selectTri.addEventListener("change", rafraichirCarte);
 // ---------------------------------------------------------------------------
 // US-09 et US-10 : la recherche
 // ---------------------------------------------------------------------------
-// let controleur = null;
-// uiCarte.champRecherche.addEventListener("input", async () => { … });
+brancherRecherche((ids) => {
+  idsTrouves = ids;
+  rafraichirCarte();
+});
 
 // ---------------------------------------------------------------------------
 // US-11 : le bouton « Ajouter » de chaque plat
