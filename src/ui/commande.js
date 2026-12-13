@@ -1,10 +1,20 @@
-// US-14 : envoyer la commande.
+// US-14 et US-15 : envoyer la commande et afficher les erreurs.
 import { API, envoyerJSON } from "../api/client.js";
 import { formulaire, boutonCommander, zoneMessage } from "./panier.js";
 
-function afficherMessage(texte, type) {
+function afficherMessage(texte, type, details = []) {
   zoneMessage.className = `message message--${type}`;
   zoneMessage.textContent = texte;
+
+  if (details.length > 0) {
+    const ul = document.createElement("ul");
+    for (const detail of details) {
+      const li = document.createElement("li");
+      li.textContent = detail;
+      ul.append(li);
+    }
+    zoneMessage.append(ul);
+  }
 }
 
 // panier : le panier de l'application ; apresEnvoi : réaffiche le panier.
@@ -22,6 +32,9 @@ export function brancherCommande(panier, apresEnvoi) {
       apresEnvoi();
       formulaire.reset();
       afficherMessage(`Commande n° ${commande.id} envoyée, merci ${commande.client} !`, "succes");
+    } catch (erreur) {
+      // Le panier est conservé : on peut corriger et réessayer.
+      afficherMessage(erreur.message, "erreur", erreur.details);
     } finally {
       boutonCommander.disabled = false;
     }
