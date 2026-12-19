@@ -8,7 +8,7 @@ import "./style.css";
 import { API, obtenirJSON} from "./api/client.js"
 // import { API, obtenirJSON, envoyerJSON, ErreurHttp } from "./api/client.js";
 import { listerCategories, filtrerParCategorie, trierPlats } from "./metier/carte.js";
-// import { creerPanier } from "./metier/panier.js";
+import { creerPanier } from "./metier/panier.js";
 // import { sauvegarderPanier, chargerPanier } from "./metier/stockage.js";
 import * as uiCarte from "./ui/carte.js";
 // import * as uiPanier from "./ui/panier.js";
@@ -18,7 +18,7 @@ import * as uiCarte from "./ui/carte.js";
 // ---------------------------------------------------------------------------
 let plats = []; // la carte complète, telle que reçue du serveur
 const stocks = new Map(); // id → quantité (US-08)
-// const panier = creerPanier(); // US-11 ; US-13 : creerPanier(chargerPanier())
+const panier = creerPanier(); // US-11 ; US-13 : creerPanier(chargerPanier())
 
 // ---------------------------------------------------------------------------
 // US-04 et US-05 : charger la carte
@@ -79,7 +79,14 @@ async function chargerStocks() {
 //   Un seul écouteur sur la liste (délégation) : on retrouve le bouton cliqué avec
 //   evenement.target.closest("button[data-id]")
 // ---------------------------------------------------------------------------
-// uiCarte.liste.addEventListener("click", (evenement) => { … });
+uiCarte.liste.addEventListener("click", (evenement) => {
+  const bouton = evenement.target.closest("button[data-id]");
+  if (!bouton) return;
+  const plat = plats.find((p) => p.id === bouton.dataset.id);
+  if (!plat) return;
+  panier.ajouter(plat);
+  console.log(panier.lignes());
+});
 
 // ---------------------------------------------------------------------------
 // US-12 : les boutons + / − / ✕ du panier (délégation, avec data-action)
