@@ -1,4 +1,5 @@
 // L'affichage du panier et de la commande.
+import { formaterPrix } from "../metier/carte.js";
 
 // Les éléments de la page (voir index.html). (Fournis.)
 export const listeLignes = document.querySelector("#lignes-panier");
@@ -22,7 +23,48 @@ export const zoneMessage = document.querySelector("#message-commande");
 //
 //   - Écrit le total dans zoneTotal (formaterPrix) et nombreArticles dans compteur.
 //
-// export function afficherPanier(lignes, total, nombreArticles) { … }
+export function afficherPanier(lignes, total, nombreArticles) {
+  listeLignes.innerHTML = "";
+  for (const ligne of lignes) {
+    const li = document.createElement("li");
+    li.className = "ligne";
+
+    const nom = document.createElement("span");
+    nom.className = "ligne__nom";
+    nom.textContent = ligne.nom;
+
+    const btnMoins = document.createElement("button");
+    btnMoins.type = "button";
+    btnMoins.className = "bouton-secondaire";
+    btnMoins.dataset.action = "moins";
+    btnMoins.dataset.id = ligne.id;
+    btnMoins.textContent = "−";
+
+    const qte = document.createElement("span");
+    qte.className = "ligne__quantite";
+    qte.textContent = ligne.quantite;
+
+    const btnPlus = document.createElement("button");
+    btnPlus.type = "button";
+    btnPlus.className = "bouton-secondaire";
+    btnPlus.dataset.action = "plus";
+    btnPlus.dataset.id = ligne.id;
+    btnPlus.textContent = "+";
+
+    const btnSuppr = document.createElement("button");
+    btnSuppr.type = "button";
+    btnSuppr.className = "bouton-secondaire";
+    btnSuppr.dataset.action = "supprimer";
+    btnSuppr.dataset.id = ligne.id;
+    btnSuppr.textContent = "✕";
+
+    li.append(nom, btnMoins, qte, btnPlus, btnSuppr);
+    listeLignes.append(li);
+  }
+
+  zoneTotal.textContent = formaterPrix(total);
+  compteur.textContent = nombreArticles;
+}
 
 // ---------------------------------------------------------------------------
 // US-14 et US-15 : afficherMessage(texte, type, details = [])
