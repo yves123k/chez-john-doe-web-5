@@ -73,9 +73,31 @@ export function afficherPlats(plats) {
 //     et un bouton « Réessayer » qui appelle la fonction reessayer au clic.
 //   - effacerEtat : vide zoneEtat et retire la classe "etat--erreur".
 //
-// export function afficherChargement() { … }
-// export function afficherErreur(message, reessayer) { … }
-// export function effacerEtat() { … }
+export function afficherChargement() {
+  zoneEtat.classList.remove("etat--erreur");
+  zoneEtat.textContent = "Chargement…";
+}
+
+export function afficherErreur(message, reessayer) {
+  zoneEtat.classList.add("etat--erreur");
+  zoneEtat.innerHTML = "";
+
+  const texte = document.createElement("span");
+  texte.textContent = `${message} `;
+
+  const bouton = document.createElement("button");
+  bouton.type = "button";
+  bouton.className = "bouton-secondaire";
+  bouton.textContent = "Réessayer";
+  bouton.addEventListener("click", reessayer);
+
+  zoneEtat.append(texte, bouton);
+}
+
+export function effacerEtat() {
+  zoneEtat.classList.remove("etat--erreur");
+  zoneEtat.innerHTML = "";
+}
 
 // ---------------------------------------------------------------------------
 // US-06 : remplirCategories(categories)

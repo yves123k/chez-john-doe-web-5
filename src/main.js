@@ -24,9 +24,18 @@ let plats = []; // la carte complète, telle que reçue du serveur
 // US-04 et US-05 : charger la carte
 // ---------------------------------------------------------------------------
 async function chargerCarte() {
-  plats = await obtenirJSON(`${API}/plats`);
-  uiCarte.remplirCategories(listerCategories(plats));
-  uiCarte.afficherPlats(plats);
+  uiCarte.afficherChargement();
+  try {
+    plats = await obtenirJSON(`${API}/plats`);
+    uiCarte.effacerEtat();
+    uiCarte.remplirCategories(listerCategories(plats));
+    uiCarte.afficherPlats(plats);
+  } catch (erreur) {
+    uiCarte.afficherErreur(
+      erreur.message || "Impossible de charger la carte.",
+      chargerCarte,
+    );
+  }
 }
 
 chargerCarte();
