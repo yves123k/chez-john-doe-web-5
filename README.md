@@ -61,5 +61,11 @@ une requête annulée apparaît avec ⛔.
 
 Les prix sont en **francs CFA**.
 
+## Répartition du travail
 
-![Répartition des user stories](docs/repartition-user-stories.png)
+> **Note :** Maël n'ayant pas réalisé sa partie du projet, Yves a compensé et implémenté l'ensemble des user stories qui lui étaient initialement attribuées (`US-05`, `US-08`, `US-11`, `US-12`, `US-13`).
+
+| Membre | Lot | User stories réalisées | Fichiers principaux |
+| --- | --- | --- | --- |
+| **Yves** | Socle du projet + Carte + Chargement + Panier | `US-01`, `US-02`, `US-03`, `US-04`, `US-05`, `US-06`, `US-07`, `US-08`, `US-11`, `US-12`, `US-13` | `index.html`, `vite.config.js`, `src/style.css`, `src/api/client.js`, `src/metier/carte.js`, `src/metier/panier.js`, `src/metier/stockage.js`, `src/ui/carte.js`, `src/ui/panier.js`, `src/main.js` |
+| **Séphora** | Recherche + Commande | `US-09`, `US-10`, `US-14`, `US-15` | `src/api/client.js` (`envoyerJSON`), `src/ui/recherche.js`, `src/ui/commande.js`, `src/main.js` |
