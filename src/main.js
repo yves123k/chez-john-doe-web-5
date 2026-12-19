@@ -9,7 +9,7 @@ import { API, obtenirJSON} from "./api/client.js"
 // import { API, obtenirJSON, envoyerJSON, ErreurHttp } from "./api/client.js";
 import { listerCategories, filtrerParCategorie, trierPlats } from "./metier/carte.js";
 import { creerPanier } from "./metier/panier.js";
-// import { sauvegarderPanier, chargerPanier } from "./metier/stockage.js";
+import { sauvegarderPanier, chargerPanier } from "./metier/stockage.js";
 import * as uiCarte from "./ui/carte.js";
 import * as uiPanier from "./ui/panier.js";
 
@@ -18,7 +18,7 @@ import * as uiPanier from "./ui/panier.js";
 // ---------------------------------------------------------------------------
 let plats = []; // la carte complète, telle que reçue du serveur
 const stocks = new Map(); // id → quantité (US-08)
-const panier = creerPanier(); // US-11 ; US-13 : creerPanier(chargerPanier())
+const panier = creerPanier(chargerPanier()); // US-11 ; US-13 : creerPanier(chargerPanier())
 
 // ---------------------------------------------------------------------------
 // US-04 et US-05 : charger la carte
@@ -93,8 +93,11 @@ uiCarte.liste.addEventListener("click", (evenement) => {
 // US-13 : sauvegarder après chaque changement
 // ---------------------------------------------------------------------------
 function rafraichirPanier() {
-  uiPanier.afficherPanier(panier.lignes(), panier.total(), panier.nombreArticles());
+  const lignes = panier.lignes();
+  sauvegarderPanier(lignes);
+  uiPanier.afficherPanier(lignes, panier.total(), panier.nombreArticles());
 }
+rafraichirPanier();
 uiPanier.listeLignes.addEventListener("click", (evenement) => {
   const bouton = evenement.target.closest("button[data-action]");
   if (!bouton) return;
