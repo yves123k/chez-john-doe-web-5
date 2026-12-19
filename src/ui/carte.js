@@ -29,7 +29,7 @@ export const selectTri = document.querySelector("#tri");
 //     quantite inconnue  → texte « Stock inconnu »   (pensez à ??)
 //     sinon              → texte « 12 disponibles »
 //
-export function afficherPlats(plats) {
+export function afficherPlats(plats, stocks = new Map()) {
   liste.innerHTML = "";
   if (plats.length === 0) {
     const li = document.createElement("li");
@@ -41,6 +41,8 @@ export function afficherPlats(plats) {
 
   for (const plat of plats) {
     const { id, nom, categorie, prix } = plat;
+    const stock = stocks.get(id);
+
     const li = document.createElement("li");
     li.className = "plat";
 
@@ -56,12 +58,25 @@ export function afficherPlats(plats) {
     spanPrix.className = "plat__prix";
     spanPrix.textContent = formaterPrix(prix);
 
+    const spanStock = document.createElement("span");
+    spanStock.className = "plat__stock";
+
     const bouton = document.createElement("button");
     bouton.type = "button";
     bouton.dataset.id = id;
     bouton.textContent = "Ajouter";
 
-    li.append(titre, spanCat, spanPrix, bouton);
+    if (stock === 0) {
+      spanStock.textContent = "Épuisé";
+      li.classList.add("plat--epuise");
+      bouton.disabled = true;
+    } else if (stock === undefined) {
+      spanStock.textContent = "Stock inconnu";
+    } else {
+      spanStock.textContent = `${stock} disponibles`;
+    }
+
+    li.append(titre, spanCat, spanPrix, spanStock, bouton);
     liste.append(li);
   }
 }
