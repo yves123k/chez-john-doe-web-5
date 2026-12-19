@@ -5,8 +5,7 @@
 import "./style.css";
 
 // Décommentez les imports au fur et à mesure des user stories :
-import { API, obtenirJSON} from "./api/client.js"
-// import { API, obtenirJSON, envoyerJSON, ErreurHttp } from "./api/client.js";
+import { API, obtenirJSON, envoyerJSON, ErreurHttp } from "./api/client.js";
 import { listerCategories, filtrerParCategorie, trierPlats } from "./metier/carte.js";
 import { creerPanier } from "./metier/panier.js";
 import { sauvegarderPanier, chargerPanier } from "./metier/stockage.js";
@@ -122,10 +121,27 @@ uiPanier.listeLignes.addEventListener("click", (evenement) => {
 // ---------------------------------------------------------------------------
 // US-14 et US-15 : envoyer la commande
 // ---------------------------------------------------------------------------
-// uiPanier.formulaire.addEventListener("submit", async (evenement) => {
-//   evenement.preventDefault();
-//   …
-// });
+uiPanier.formulaire.addEventListener("submit", async (evenement) => {
+  evenement.preventDefault();
+  uiPanier.boutonCommander.disabled = true;
+  try {
+    const client = uiPanier.formulaire.client.value.trim();
+    const lignes = panier.lignes().map((l) => ({ platId: l.id, quantite: l.quantite }));
+    const commande = await envoyerJSON(`${API}/commandes`, { client, lignes });
+    uiPanier.afficherMessage(`Commande n° ${commande.id} enregistrée`, "succes");
+    panier.vider();
+    rafraichirPanier();
+    uiPanier.formulaire.reset();
+  } catch (erreur) {
+    if (erreur instanceof ErreurHttp && erreur.statut === 400) {
+      uiPanier.afficherMessage("Commande refusée :", "erreur", erreur.details);
+    } else {
+      uiPanier.afficherMessage("Le restaurant ne répond pas, réessayez plus tard.", "erreur");
+    }
+  } finally {
+    uiPanier.boutonCommander.disabled = false;
+  }
+});
 
 // ---------------------------------------------------------------------------
 // Démarrage

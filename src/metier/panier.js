@@ -58,5 +58,8 @@ export function creerPanier(lignesInitiales = []) {
     nombreArticles() {
       return [...contenu.values()].reduce((somme, ligne) => somme + ligne.quantite, 0);
     },
+    vider() {
+      contenu.clear();
+    },
   };
 }
